@@ -108,8 +108,18 @@ def ejecutar_opcion(numero, texto):
     print(Fore.MAGENTA + Style.BRIGHT + f"  OPCIÓN SELECCIONADA")
     print(Fore.MAGENTA + Style.BRIGHT + "=" * 60)
     print()
-    print(Fore.GREEN + Style.BRIGHT + f"  Hola menu {numero}")
-    print(Fore.CYAN + f"  Opción: {texto}")
+    if numero == 1:
+        print("se normalizan el dataset producto, y se suben los otros y se consolidan")
+    elif numero == 2:
+        print("Mediante tecnicas estadisticas, quiero ver los productos mas vendidos, y las categorias mas vendidas")
+    elif numero == 3:
+        print("se ven cuales son los datos minimos, maximos, y la media y mediana")
+    elif numero == 4:
+        print("se calculan los outliers, cuartiles, y correlaciones")
+    elif numero == 5:
+        print("se preparan los graficos, usando matriz de calor, histogramas, boxplots, y dispersiones")
+    elif numero == 6:
+        print("se saca el reporte estadisticos y la mayoria de los insigths")
     print()
     print(Fore.YELLOW + "=" * 60)
     print()
@@ -120,12 +130,12 @@ def main():
     """Función principal del menú"""
     # Definir opciones del menú
     opciones = [
-        (1, "Compilar archivos (clientes, productos, etc.)"),
+        (1, "compilar archivos"),
         (2, "Ver productos más vendidos"),
-        (3, "Analizar ventas y métricas"),
-        (4, "Generar reportes y gráficos y diagramas"),
-        (5, "Ver datos estadísticos"),
-        (6, "Visualizar resumen completo de cruce"),
+        (3, "Datos minimos, maximos, y la media y mediana"),
+        (4, "Calcular outliers"),
+        (5, "Preparar graficos"),
+        (6, "Reporte estadistico"),
         (7, "Salir")
     ]
 
@@ -149,7 +159,6 @@ def main():
             # Seleccionar opción
             numero, texto = opciones[seleccion]
 
-            # Si es la opción de salir
             if numero == 7:
                 limpiar_pantalla()
                 print(Fore.RED + Style.BRIGHT + "\n  Saliendo del programa...")
